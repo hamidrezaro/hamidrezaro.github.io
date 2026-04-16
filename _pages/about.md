@@ -13,8 +13,7 @@ I am a PhD researcher in the Department of Electrical and Computer Engineering a
 
 More specifically, I work on real-time surgical activity understanding, platform-agnostic multimodal data collection, and fault-tolerant telesurgery. I am interested in building methods that can recognize and predict fine-grained surgical actions, reason about surgical context from heterogeneous data streams, and maintain safe operation when communication quality degrades or fails altogether.
 
-Before joining UVA, I received my B.Sc. in Electrical and Control Engineering from Amirkabir University of Technology, where I worked on tele-rehabilitation robotic systems. That experience shaped my long-term interest in medical cyber-physical systems and in developing trustworthy robotics and AI tools that can support clinicians in high-stakes environments.
-
+Before joining UVA, I received my B.Sc. in Electrical and Control Engineering from Amirkabir University of Technology, where I worked on tele-rehabilitation robotic systems.
 ### Research Interests
 
 * Dependable robotic surgery and telesurgery
