@@ -49,7 +49,6 @@ img { display: block; width: 100%; height: auto; }
 .icon { display: block; width: 1.2em; height: 1.2em; flex: none; }
 .wrap { width: min(1080px, 87%); margin: auto; }
 main { padding-bottom: clamp(3rem, 7vw, 6rem); }
-h1 span, .mark span { color: var(--bright); }
 .skip { position: absolute; top: -9em; left: 2rem; padding: .8rem; background: var(--paper); z-index: 3; }
 .skip:focus { top: 1rem; }
 .top, nav, nav a, .socials, .socials a, .back, .text-link, .button, .venue, .resources,

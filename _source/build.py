@@ -44,7 +44,7 @@ def save(path, title, content, active='', description='', meta=''):
   <meta property="og:url" content="{canonical}">
   <meta property="og:image" content="{SITE}/images/profile.jpg">
   {meta}
-  <link rel="icon" href="/assets/hr.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/hrr.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/assets/theme.js"></script>
   <link rel="stylesheet" href="/assets/site.css">
@@ -52,7 +52,7 @@ def save(path, title, content, active='', description='', meta=''):
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="wrap top">
-    <a class="mark" href="/" aria-label="{me['name']} home">HR<span>.</span></a>
+    <a class="mark" href="/" aria-label="{me['name']} home">HRR</a>
     <button type="button" id="menu" aria-controls="navigation" aria-expanded="false" hidden>
       Menu {icon('chevron')}
     </button>
@@ -77,7 +77,7 @@ def save(path, title, content, active='', description='', meta=''):
 
 
 def heading(title):
-    return f'<h1>{esc(title)}<span>.</span></h1>'
+    return f'<h1>{esc(title)}</h1>'
 
 
 def socials():
@@ -109,7 +109,7 @@ def home():
     return f"""
     <section class="intro" aria-label="Biography">
       <div class="bio">
-        <h1>Seyed Hamid&nbsp;Reza<br>Roodabeh<span>.</span></h1>
+        <h1>Seyed Hamid&nbsp;Reza<br>Roodabeh</h1>
         <p class="lead">I use machine learning and robotics engineering to make surgical robots smarter and safer. My goal is to help surgeons catch mistakes early, respond to technical failures and improve outcomes for patients.</p>
         <p>I’m a PhD researcher at the <a href="https://engineering.virginia.edu/">University of Virginia</a> in Electrical and Computer Engineering. I work with <a href="https://engineering.virginia.edu/faculty/homa-alemzadeh">Homa Alemzadeh</a> in the <a href="https://uva-dsa.github.io/">Dependable Systems and Analytics</a> group.</p>
         <p>I earned my BS in Electrical and Control Engineering at Amirkabir University of Technology, where I worked on robots for remote rehabilitation.</p>
