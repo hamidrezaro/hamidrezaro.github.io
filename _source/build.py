@@ -110,7 +110,7 @@ def home():
     <section class="intro" aria-label="Biography">
       <div class="bio">
         <h1>Seyed Hamid&nbsp;Reza<br>Roodabeh<span>.</span></h1>
-        <p class="lead">I use machine learning and robotics engineering to make surgical robots smarter and safer. My goal is to help surgeons work more precisely and improve outcomes for patients.</p>
+        <p class="lead">I use machine learning and robotics engineering to make surgical robots smarter and safer. My goal is to help surgeons catch mistakes early, respond to technical failures and improve outcomes for patients.</p>
         <p>I’m a PhD researcher at the <a href="https://engineering.virginia.edu/">University of Virginia</a> in Electrical and Computer Engineering. I work with <a href="https://engineering.virginia.edu/faculty/homa-alemzadeh">Homa Alemzadeh</a> in the <a href="https://uva-dsa.github.io/">Dependable Systems and Analytics</a> group.</p>
         <p>I earned my BS in Electrical and Control Engineering at Amirkabir University of Technology, where I worked on robots for remote rehabilitation.</p>
         {socials()}
@@ -180,7 +180,7 @@ def paper_page(p):
 def research():
     themes = [
         ('Telesurgery error identification and mitigation',
-         'What should a surgical robot do when the next command never arrives? I built NetFI to reproduce network faults in a simulator and studied how they affect individual movements. My recovery controller predicts missing commands during brief interruptions. For longer outages, it uses the current surgical gesture to finish the subtask.',
+         'How should a surgical robot respond when a system fails or a surgeon makes a mistake? I built NetFI to study how lost or delayed commands affect individual movements in a telesurgery simulator. My recovery controller predicts missing commands during brief interruptions. For longer outages, it uses the current surgical gesture to finish the subtask.',
          ['recovery', 'icra2026']),
         ('Activity and error understanding',
          'I combine video, robot motion and descriptions of each step to predict what comes next and detect errors as they happen.',
@@ -268,8 +268,8 @@ def cv():
 
 
 def main():
-    save('/', '', home(), 'About', 'I use machine learning and robotics engineering to make surgical robots smarter and safer, support surgeons and improve patient outcomes.')
-    save('/research/', 'Research', research(), 'Research', 'Research on telesurgery error identification and mitigation, activity and error understanding, and synchronized data collection.')
+    save('/', '', home(), 'About', 'I use machine learning and robotics engineering to help surgeons catch mistakes early and respond to technical failures.')
+    save('/research/', 'Research', research(), 'Research', 'Research on how surgical robots can recognize human errors, respond to technical failures and collect synchronized data.')
     save('/publications/', 'Publications', f"""
     <div class="page-heading">
       {heading('Publications')}
