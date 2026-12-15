@@ -1,0 +1,198 @@
+[
+  {
+    "key": "recovery",
+    "slug": "activity-aware-recovery-teleoperated-robotic-surgery",
+    "pdf": "tmrb.pdf",
+    "title": "Activity-Aware Recovery from Network Communication Loss in Teleoperated Robotic Surgery",
+    "authors": [
+      "Seyed Hamid Reza Roodabeh",
+      "Homa Alemzadeh"
+    ],
+    "year": 2026,
+    "venue": "IEEE Transactions on Medical Robotics and Bionics",
+    "short": "IEEE T-MRB",
+    "citation": "Early Access",
+    "doi": "10.1109/TMRB.2026.3763220",
+    "links": {
+      "IEEE Xplore": "https://ieeexplore.ieee.org/document/11844111",
+      "Project page": "https://uva-dsa.github.io/Recovery/"
+    },
+    "tags": [
+      "Robotic surgery",
+      "Teleoperation",
+      "Fault-tolerant control",
+      "Trajectory planning"
+    ],
+    "figure": "The surgeon’s console sends commands over a network. A controller on the robot switches between short-term prediction and autonomous recovery when commands stop arriving.",
+    "abstract": "While network delay in teleoperated surgery has been studied, the critical safety risks of severe packet loss and total communication loss, which can cause unintended, potentially harmful robot movements, remain largely unaddressed. To bridge this gap, we introduce an activity-aware, dual-mode shared control framework that ensures operational continuity and safety. Our primary contribution is an intelligent recovery system that switches between two modes: (i) for short-term packet loss, a Transformer model that fuses robot kinematics and surgical-scene video accurately predicts surgeon commands, (ii) for prolonged communication failure, the system transitions to an autonomous mode and uses a library of specialized Dynamic Movement Primitives (DMP) to safely complete the current surgical subtask. Validated on a Peg Transfer (PT) task, our framework achieves lower mean trajectory errors than the evaluated baselines. At 50% packet loss, the Transformer reduces the six-MP mean time-locked RMSE from 11.37 mm without recovery and 6.79 mm with a Kalman Filter to 2.08 mm. The integrated end-to-end framework reduces mean trajectory error by up to 60% compared to using either recovery method in isolation, supporting the benefit of the dual-mode design in the evaluated conditions."
+  },
+  {
+    "key": "ral",
+    "slug": "real-time-multimodal-activity-aware-error-detection",
+    "pdf": "ral2026.pdf",
+    "title": "Real-Time Multimodal Activity-Aware Error Detection in Robot-Assisted Surgery",
+    "authors": [
+      "Seyed Hamid Reza Roodabeh",
+      "Zongyu Li",
+      "Homa Alemzadeh"
+    ],
+    "equal": 2,
+    "year": 2026,
+    "venue": "IEEE Robotics and Automation Letters",
+    "short": "IEEE RA-L",
+    "citation": "11(10), 11881–11888",
+    "doi": "10.1109/LRA.2026.3726373",
+    "links": {
+      "IEEE Xplore": "https://ieeexplore.ieee.org/document/11661736",
+      "arXiv": "https://arxiv.org/abs/2606.23593",
+      "GitHub": "https://github.com/UVA-DSA/Multimodal-ActAware-ErrDetect",
+      "Supplement": "https://github.com/UVA-DSA/Multimodal-ActAware-ErrDetect/blob/main/assets/supplementary_materials.pdf"
+    },
+    "tags": [
+      "Surgical robotics",
+      "Error detection",
+      "Computer vision",
+      "Video-language learning"
+    ],
+    "figure": "Three methods for detecting errors in surgical video using language prompts, robot motion and visual features trained to recognize activities.",
+    "abstract": "Robot-assisted minimally invasive surgery improves surgical precision but introduces complexity, making technical error detection essential for ensuring patient safety. Current executional error detection methods using video data often overlook fine-grained contextual descriptions of activities and error types within the hierarchical structure of surgical procedures. They also underutilize complementary multimodal information. We propose a unified framework for executional error detection that leverages multimodal input, including video, kinematics, and descriptive textual prompts. Through activity prompting, we integrate descriptive language in gesture-level activities, instrument-object interactions, and error definitions. We also introduce activity-aware visual embeddings derived from vision encoders trained to predict surgical activity labels to compare the effectiveness of contrastive language-image embeddings with traditional image-based embeddings for error detection. By seamlessly integrating kinematic data with video and textual modalities, our framework significantly improves error detection performance. Achieving relative F1 improvements of 5.0% and 16.6% over state-of-the-art baselines on the JIGSAWS and SAR-RARP50 datasets, respectively, we demonstrate the value of combining curated textual prompts with multimodal data for accurate error detection."
+  },
+  {
+    "key": "midas",
+    "slug": "midas-multimodal-data-acquisition-system",
+    "pdf": "ijmrcas2026.pdf",
+    "title": "MiDAS: A Multimodal Data Acquisition System and Dataset for Robot-Assisted Minimally Invasive Surgery",
+    "authors": [
+      "Keshara Weerasinghe",
+      "Seyed Hamid Reza Roodabeh",
+      "Andrew Hawkins",
+      "Zhaomeng Zhang",
+      "Zachary Schrader",
+      "Homa Alemzadeh"
+    ],
+    "equal": 2,
+    "year": 2026,
+    "venue": "The International Journal of Medical Robotics and Computer Assisted Surgery",
+    "short": "IJMRCAS",
+    "citation": "22(4), e70220",
+    "doi": "10.1002/rcs.70220",
+    "links": {
+      "Wiley": "https://onlinelibrary.wiley.com/doi/full/10.1002/rcs.70220",
+      "arXiv": "https://arxiv.org/abs/2602.12407",
+      "Project page": "https://uva-dsa.github.io/MiDAS/",
+      "GitHub": "https://github.com/UVA-DSA/MiDAS",
+      "Dataset": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/KDQAGC",
+      "PubMed Central": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13494806/"
+    },
+    "tags": [
+      "Multimodal sensing",
+      "Data acquisition",
+      "Surgical datasets",
+      "Gesture recognition"
+    ],
+    "figure": "MiDAS synchronizes surgical video, hand motion and foot pedal signals at the da Vinci console without access to the robot’s internal data.",
+    "abstract": "Background: Robot-assisted minimally invasive surgery (RMIS) research increasingly relies on multimodal data, yet access to proprietary robot telemetry remains a major barrier. We introduce MiDAS, an open-source, platform-agnostic system enabling time-synchronized, non-invasive multimodal data acquisition across surgical robotic platforms.\nMethods: MiDAS integrates electromagnetic and RGB-D hand tracking, foot pedal sensing, and surgical video capturing without requiring proprietary robot interfaces. We validated MiDAS on the open-source Raven-II and the clinical da Vinci Xi by collecting multimodal datasets of peg transfer and hernia repair suturing tasks performed by surgical residents. Correlation analysis and downstream gesture recognition experiments were conducted.\nResults: External hand and foot sensing closely approximated internal robot kinematics, and non-invasive motion signals achieved gesture recognition performance comparable to robot kinematics.\nConclusions: MiDAS enables reproducible multimodal RMIS data collection and is released with annotated datasets, including the first multimodal dataset capturing hernia repair suturing on high-fidelity simulation models."
+  },
+  {
+    "key": "icra2026",
+    "slug": "network-qos-effects-robotic-telesurgery",
+    "pdf": "icra2026.pdf",
+    "title": "A Comprehensive Analysis of the Effects of Network Quality of Service on Robotic Telesurgery",
+    "authors": [
+      "Zhaomeng Zhang",
+      "Seyed Hamid Reza Roodabeh",
+      "Homa Alemzadeh"
+    ],
+    "equal": 2,
+    "year": 2026,
+    "venue": "IEEE International Conference on Robotics and Automation (ICRA)",
+    "short": "IEEE ICRA",
+    "citation": "14145–14152",
+    "doi": "10.1109/ICRA57385.2026.11696827",
+    "links": {
+      "IEEE Xplore": "https://ieeexplore.ieee.org/document/11696827",
+      "arXiv": "https://arxiv.org/abs/2603.06824",
+      "GitHub": "https://github.com/UVA-DSA/telesurgery-qos-analysis",
+      "NetFI": "https://github.com/UVA-DSA/NetFI",
+      "Dataset": "https://drive.google.com/drive/folders/1PgAFJWsCbqc7uBMu1VyUyXsIU6OLJIdP?usp=sharing"
+    },
+    "tags": [
+      "Telesurgery",
+      "Quality of service",
+      "Fault injection",
+      "Human factors"
+    ],
+    "figure": "The NetFI emulator introduces controlled delay and packet loss between the surgeon’s console and a simulated patient-side robot.",
+    "abstract": "The viability of long-distance telesurgery hinges on reliable network Quality of Service (QoS), yet the impact of realistic network degradations on task performance is not sufficiently understood. This paper presents a comprehensive analysis of how packet loss, delay, and communication loss affect telesurgical task execution. We introduce NetFI, a novel fault injection tool that emulates different network conditions using stochastic QoS models informed by real-world network data. By integrating NetFI with a surgical simulation platform, we conduct a user study involving 15 participants at three proficiency levels, performing a standardized Peg Transfer task under varying levels of packet loss, delay, and communication loss. We analyze the effect of network QoS on overall task performance and the fine-grained motion primitives (MPs) using objective performance and safety metrics and subjective operator’s perception of workload. We identify specific MPs vulnerable to network degradation and find strong correlations between proficiency, objective performance, and subjective workload. These findings offer quantitative insights into the operational boundaries of telesurgery. Our open-source tools and annotated dataset provide a foundation for developing robust and network-aware control and mitigation strategies."
+  },
+  {
+    "key": "icra2024",
+    "slug": "multimodal-transformers-real-time-surgical-activity-prediction",
+    "pdf": "icra2024.pdf",
+    "title": "Multimodal Transformers for Real-Time Surgical Activity Prediction",
+    "authors": [
+      "Keshara Weerasinghe",
+      "Seyed Hamid Reza Roodabeh",
+      "Kay Hutchinson",
+      "Homa Alemzadeh"
+    ],
+    "equal": 2,
+    "year": 2024,
+    "venue": "IEEE International Conference on Robotics and Automation (ICRA)",
+    "short": "IEEE ICRA",
+    "citation": "13323–13330",
+    "doi": "10.1109/ICRA57147.2024.10611048",
+    "links": {
+      "IEEE Xplore": "https://ieeexplore.ieee.org/document/10611048",
+      "arXiv": "https://arxiv.org/abs/2403.06705",
+      "GitHub": "https://github.com/UVA-DSA/MTRSAP"
+    },
+    "tags": [
+      "Multimodal transformers",
+      "Gesture prediction",
+      "Robot kinematics"
+    ],
+    "figure": "A transformer combines kinematics, video and context features to recognize the current gesture and predict the next gesture and trajectory.",
+    "abstract": "Real-time recognition and prediction of surgical activities are fundamental to advancing safety and autonomy in robot-assisted surgery. This paper presents a multimodal transformer architecture for real-time recognition and prediction of surgical gestures and trajectories based on short segments of kinematic and video data. We conduct an ablation study to evaluate the impact of fusing different input modalities and their representations on gesture recognition and prediction performance. We perform an end-to-end assessment of the proposed architecture using the JHU-ISI Gesture and Skill Assessment Working Set (JIGSAWS) dataset. Our model outperforms the state-of-the-art (SOTA) with 89.5% accuracy for gesture prediction through effective fusion of kinematic features with spatial and contextual video features. It achieves the real-time performance of 1.1-1.3ms for processing a 1-second input window by relying on a computationally efficient model."
+  },
+  {
+    "key": "parsian",
+    "slug": "parsian-2018-extended-team-description-paper",
+    "pdf": "robocup2018.pdf",
+    "title": "PARSIAN 2018 Extended Team Description Paper",
+    "authors": [
+      "Mohammad Mahdi Rahimi",
+      "Mohammad Mahdi Shirazi",
+      "Mohammad Amin Najaf Gholyan",
+      "Fateme Hashemi Chaleshtori",
+      "Nadia Moradi",
+      "Kian Behzad",
+      "Seyed Hamidreza Roodabeh",
+      "Ali Gavahi",
+      "Fateme Farokhi Moghadam",
+      "Seyed Ali Ghazi Asgar",
+      "Yasamin Alizadeh Gharib",
+      "Mahshid Memarian",
+      "Amir Hadi Tavakoli",
+      "Mohammad Azam Khosravi"
+    ],
+    "year": 2018,
+    "venue": "RoboCup Small Size League",
+    "short": "RoboCup SSL",
+    "citation": "Montréal, Canada",
+    "links": {
+      "RoboCup SSL": "https://ssl.robocup.org/wp-content/uploads/2019/01/2018_ETDP_Parsian.pdf",
+      "Paper source": "https://github.com/ParsianRoboticLab/Parsian-ETDP",
+      "GitHub": "https://github.com/ParsianRoboticLab/ssl",
+      "ROS messages": "https://github.com/ParsianRoboticLab/parsian_msgs"
+    },
+    "tags": [
+      "Microservices",
+      "ROS",
+      "Motion control",
+      "Fault recovery"
+    ],
+    "figure": "Simulated robot paths on a RoboCup Small Size League field.",
+    "abstract": "This paper presents Parsian’s hardware elaboration, the software architecture and all improvements that have been made since last year, including useful innovations in hardware, e.g. new ball detection sensor, debugger module and robot’s fault recovery. Noteworthy enhancements in software such as micro-service architecture by ROS, open loop motion correction, motion profiler and new obstacle avoidance strategy are described."
+  }
+]

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research — Seyed Hamid Reza Roodabeh</title>
+  <meta name="description" content="Research on teleoperated surgery, real-time error detection and multimodal data collection.">
+  <meta name="author" content="Seyed Hamid Reza Roodabeh">
+  <link rel="canonical" href="https://hamidrezaro.dev/research/">
+  <meta property="og:title" content="Research — Seyed Hamid Reza Roodabeh">
+  <meta property="og:description" content="Research on teleoperated surgery, real-time error detection and multimodal data collection.">
+  <meta property="og:url" content="https://hamidrezaro.dev/research/">
+  <meta property="og:image" content="https://hamidrezaro.dev/images/profile.jpg">
+
+  <link rel="icon" href="../assets/hr.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap top">
+    <a class="mark" href="../" aria-label="Seyed Hamid Reza Roodabeh home">HR<span>.</span></a>
+    <nav aria-label="Main"><a href="../">About</a><a href="../research/" aria-current="page">Research</a><a href="../publications/">Publications</a><a href="../cv/">CV</a></nav>
+    <button type="button" id="theme" hidden role="switch" aria-checked="false" aria-label="Dark mode">
+      <svg class="icon icon-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 14A9.3 9.3 0 0 1 10 3.1 9.3 9.3 0 1 0 20.9 14Z"/></svg><svg class="icon icon-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"/></svg>
+    </button>
+  </header>
+  <main id="main" class="wrap">
+    <div class="page-heading"><h1>Research<span>.</span></h1></div>
+        <section class="topic">
+          <div><h2>Keeping a robot on course when the network fails</h2><p>What should a surgical robot do when the next command never arrives? I built NetFI to reproduce network faults in a simulator and studied how they affect individual movements. My recovery controller predicts missing commands during brief interruptions. For longer outages, it uses the current surgical gesture to finish the subtask.</p><ul><li><a href="../publication/activity-aware-recovery-teleoperated-robotic-surgery/">Activity-Aware Recovery from Network Communication Loss in Teleoperated Robotic Surgery <svg class="icon icon-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></li><li><a href="../publication/network-qos-effects-robotic-telesurgery/">A Comprehensive Analysis of the Effects of Network Quality of Service on Robotic Telesurgery <svg class="icon icon-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></li></ul></div>
+          <a href="../publication/activity-aware-recovery-teleoperated-robotic-surgery/" class="topic-image"><img src="../assets/figures/recovery.webp" alt="The surgeon’s console sends commands over a network. A controller on the robot switches between short-term prediction and autonomous recovery when commands stop arriving."></a>
+        </section>
+        <section class="topic">
+          <div><h2>Recognizing gestures and catching errors</h2><p>A motion that makes sense during one step can be a mistake in the next. I combine video, robot motion and descriptions of each step to predict what comes next and detect errors as they happen.</p><ul><li><a href="../publication/real-time-multimodal-activity-aware-error-detection/">Real-Time Multimodal Activity-Aware Error Detection in Robot-Assisted Surgery <svg class="icon icon-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></li><li><a href="../publication/multimodal-transformers-real-time-surgical-activity-prediction/">Multimodal Transformers for Real-Time Surgical Activity Prediction <svg class="icon icon-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></li></ul></div>
+          <a href="../publication/real-time-multimodal-activity-aware-error-detection/" class="topic-image"><img src="../assets/figures/ral.webp" alt="Three methods for detecting errors in surgical video using language prompts, robot motion and visual features trained to recognize activities."></a>
+        </section>
+        <section class="topic">
+          <div><h2>Collecting data across surgical robots</h2><p>Researchers often can’t access the motion data inside a surgical robot. We built MiDAS to synchronize surgical video, hand movements and pedal signals using external sensors. We tested it on the Raven-II and da Vinci Xi and released the resulting datasets.</p><ul><li><a href="../publication/midas-multimodal-data-acquisition-system/">MiDAS: A Multimodal Data Acquisition System and Dataset for Robot-Assisted Minimally Invasive Surgery <svg class="icon icon-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></li></ul></div>
+          <a href="../publication/midas-multimodal-data-acquisition-system/" class="topic-image"><img src="../assets/figures/midas.webp" alt="MiDAS synchronizes surgical video, hand motion and foot pedal signals at the da Vinci console without access to the robot’s internal data."></a>
+        </section>
+  </main>
+</body>
+</html>

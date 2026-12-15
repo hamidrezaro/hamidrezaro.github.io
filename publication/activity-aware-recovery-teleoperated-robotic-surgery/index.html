@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Activity-Aware Recovery from Network Communication Loss in Teleoperated Robotic Surgery — Seyed Hamid Reza Roodabeh</title>
+  <meta name="description" content="The surgeon’s console sends commands over a network. A controller on the robot switches between short-term prediction and autonomous recovery when commands stop arriving.">
+  <meta name="author" content="Seyed Hamid Reza Roodabeh">
+  <link rel="canonical" href="https://hamidrezaro.dev/publication/activity-aware-recovery-teleoperated-robotic-surgery/">
+  <meta property="og:title" content="Activity-Aware Recovery from Network Communication Loss in Teleoperated Robotic Surgery — Seyed Hamid Reza Roodabeh">
+  <meta property="og:description" content="The surgeon’s console sends commands over a network. A controller on the robot switches between short-term prediction and autonomous recovery when commands stop arriving.">
+  <meta property="og:url" content="https://hamidrezaro.dev/publication/activity-aware-recovery-teleoperated-robotic-surgery/">
+  <meta property="og:image" content="https://hamidrezaro.dev/images/profile.jpg">
+  <meta name="citation_title" content="Activity-Aware Recovery from Network Communication Loss in Teleoperated Robotic Surgery">
+  <meta name="citation_author" content="Seyed Hamid Reza Roodabeh">
+  <meta name="citation_author" content="Homa Alemzadeh">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_pdf_url" content="https://hamidrezaro.dev/files/tmrb.pdf">
+  <meta name="citation_journal_title" content="IEEE Transactions on Medical Robotics and Bionics">
+  <meta name="citation_doi" content="10.1109/TMRB.2026.3763220">
+  <link rel="icon" href="../../assets/hr.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../../assets/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap top">
+    <a class="mark" href="../../" aria-label="Seyed Hamid Reza Roodabeh home">HR<span>.</span></a>
+    <nav aria-label="Main"><a href="../../">About</a><a href="../../research/">Research</a><a href="../../publications/" aria-current="page">Publications</a><a href="../../cv/">CV</a></nav>
+    <button type="button" id="theme" hidden role="switch" aria-checked="false" aria-label="Dark mode">
+      <svg class="icon icon-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 14A9.3 9.3 0 0 1 10 3.1 9.3 9.3 0 1 0 20.9 14Z"/></svg><svg class="icon icon-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"/></svg>
+    </button>
+  </header>
+  <main id="main" class="wrap">
+
+    <article class="detail">
+      <a href="../../publications/" class="back"><svg class="icon icon-left" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m7 7-7-7 7-7"/></svg> All publications</a>
+      <h1>Activity-Aware Recovery from Network Communication Loss in Teleoperated Robotic Surgery</h1>
+      <p class="authors"><strong>Seyed Hamid Reza Roodabeh</strong>, Homa Alemzadeh</p>
+
+      <p class="citation">Published in <strong>IEEE Transactions on Medical Robotics and Bionics</strong> · 2026 · Early Access</p>
+      <a href="https://doi.org/10.1109/TMRB.2026.3763220">doi.org/10.1109/TMRB.2026.3763220</a>
+      <div class="resources"><a class="button primary" href="../../files/tmrb.pdf" download><svg class="icon icon-download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></svg>Download PDF</a><a class="button" href="https://ieeexplore.ieee.org/document/11844111">IEEE Xplore<svg class="icon icon-external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="button" href="https://uva-dsa.github.io/Recovery/">Project page<svg class="icon icon-external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+      <figure class="full-figure">
+        <a href="../../assets/figures/recovery.webp" aria-label="Open full-size figure">
+          <img src="../../assets/figures/recovery.webp" alt="The surgeon’s console sends commands over a network. A controller on the robot switches between short-term prediction and autonomous recovery when commands stop arriving.">
+        </a>
+        <figcaption>The surgeon’s console sends commands over a network. A controller on the robot switches between short-term prediction and autonomous recovery when commands stop arriving.</figcaption>
+      </figure>
+      <section class="abstract">
+        <h2>Abstract</h2>
+        <p>While network delay in teleoperated surgery has been studied, the critical safety risks of severe packet loss and total communication loss, which can cause unintended, potentially harmful robot movements, remain largely unaddressed. To bridge this gap, we introduce an activity-aware, dual-mode shared control framework that ensures operational continuity and safety. Our primary contribution is an intelligent recovery system that switches between two modes: (i) for short-term packet loss, a Transformer model that fuses robot kinematics and surgical-scene video accurately predicts surgeon commands, (ii) for prolonged communication failure, the system transitions to an autonomous mode and uses a library of specialized Dynamic Movement Primitives (DMP) to safely complete the current surgical subtask. Validated on a Peg Transfer (PT) task, our framework achieves lower mean trajectory errors than the evaluated baselines. At 50% packet loss, the Transformer reduces the six-MP mean time-locked RMSE from 11.37 mm without recovery and 6.79 mm with a Kalman Filter to 2.08 mm. The integrated end-to-end framework reduces mean trajectory error by up to 60% compared to using either recovery method in isolation, supporting the benefit of the dual-mode design in the evaluated conditions.</p>
+        <ul class="tags" aria-label="Keywords"><li>Robotic surgery</li><li>Teleoperation</li><li>Fault-tolerant control</li><li>Trajectory planning</li></ul>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,61 @@
+{
+  "name": "Seyed Hamid Reza Roodabeh",
+  "shortName": "Hamid Roodabeh",
+  "email": "hamidreza@virginia.edu",
+  "location": "Charlottesville, VA",
+  "profiles": {
+    "Google Scholar": "https://scholar.google.com/citations?user=jlZE_dwAAAAJ&hl=en",
+    "GitHub": "https://github.com/hamidrezaro",
+    "LinkedIn": "https://www.linkedin.com/in/hamid-reza-roodabeh/",
+    "ORCID": "https://orcid.org/0000-0003-3415-2873"
+  },
+  "education": [
+    {
+      "school": "University of Virginia",
+      "degree": "PhD in Electrical and Computer Engineering",
+      "dates": "2022 – Present",
+      "note": "Robotic telesurgery, medical AI, machine learning and computer vision. Advised by Homa Alemzadeh."
+    },
+    {
+      "school": "Amirkabir University of Technology",
+      "degree": "BS in Electrical and Control Engineering",
+      "dates": "2021",
+      "note": "Worked on robotic systems for remote rehabilitation."
+    }
+  ],
+  "role": "Graduate Research Assistant",
+  "experience": [
+    {
+      "paper": "recovery",
+      "title": "Network failure recovery",
+      "text": "Designed a controller that predicts missing commands during short outages and finishes the current subtask during longer ones. At 50% packet loss, it reduced mean trajectory RMSE from 11.37 mm to 2.08 mm in peg transfer tests."
+    },
+    {
+      "paper": "ral",
+      "title": "Error detection",
+      "text": "Combined surgical video, robot motion and text prompts to detect errors in real time. Relative F1 scores improved by 5.0% on JIGSAWS and 16.6% on SAR-RARP50 over prior methods."
+    },
+    {
+      "paper": "midas",
+      "title": "MiDAS",
+      "text": "Co-developed MiDAS, an open-source system that synchronizes hand tracking, foot pedal signals and video on Raven-II and da Vinci Xi robots without accessing proprietary telemetry."
+    },
+    {
+      "paper": "icra2026",
+      "title": "NetFI",
+      "text": "Built NetFI, a network fault injector for a telesurgery simulator and led a 15-participant study of how delay and packet loss affect individual movements, task performance and workload."
+    },
+    {
+      "paper": "icra2024",
+      "title": "Gesture prediction",
+      "text": "Co-developed a multimodal transformer that predicted surgical gestures with 89.5% accuracy on JIGSAWS, processing one second of video and motion data in 1.1–1.3 ms."
+    }
+  ],
+  "skills": {
+    "Machine learning": "Deep learning, spatiotemporal modeling, surgical activity recognition, sequence models (RNNs and LSTMs), computer vision, multiclass classification",
+    "Models": "Multimodal transformers, SAM, DINO, vision-language models, large language models",
+    "Robotics": "Telesurgery, real-time sensing and perception, human-machine interfaces, kinematics, clinical user studies",
+    "Tools": "PyTorch, TensorFlow, OpenCV, Hugging Face, Git, Linux",
+    "Languages": "Python (advanced), C++, R, SQL, LaTeX"
+  }
+}
