@@ -70,7 +70,8 @@
   ],
   "reviewing": [
     {"short": "IEEE RA-L", "name": "IEEE Robotics and Automation Letters"},
-    {"short": "ICRA", "name": "IEEE International Conference on Robotics and Automation"}
+    {"short": "ICRA", "name": "IEEE International Conference on Robotics and Automation"},
+    {"short": "JMLMC", "name": "Journal of Machine Learning for Modeling and Computing"}
   ],
   "skills": {
     "Machine learning": "Deep learning, spatiotemporal modeling, surgical activity recognition, sequence models (RNNs and LSTMs), computer vision, multiclass classification",

@@ -279,7 +279,7 @@ def main():
     for p in papers:
         paper_page(p)
     save('/awards/', 'Awards', awards(), 'Awards', 'Awards and fellowships of ' + me['name'] + '.')
-    save('/service/', 'Service', service(), 'Service', 'Peer review for IEEE Robotics and Automation Letters and ICRA.')
+    save('/service/', 'Service', service(), 'Service', 'Reviewer for IEEE Robotics and Automation Letters, ICRA, and the Journal of Machine Learning for Modeling and Computing.')
     save('/cv/', 'Curriculum vitae', cv(), 'CV', 'Education, research, teaching, technical skills and selected publications of ' + me['name'] + '.')
     save('/404.html', 'Page not found', f'<div class="page-heading">{heading("Page not found")}</div><a class="text-link" href="/">{icon("left")} Return home</a>')
     for old, url in [('about/', '/'), ('about.html', '/'), ('resume/', '/cv/')]:
