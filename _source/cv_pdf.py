@@ -24,7 +24,7 @@ def make_cv():
     c = Canvas(buffer, pagesize=letter, invariant=1)
     c.setAuthor(me['name'])
     c.setTitle(me['name'] + ' | Curriculum vitae')
-    y = HEIGHT - 30
+    y = HEIGHT - 25
 
     def line(text, size=10, color=INK, font='Helvetica', right=None):
         nonlocal y
@@ -36,7 +36,7 @@ def make_cv():
             c.drawRightString(RIGHT, y - size, right)
         y -= size + 3
 
-    def paragraph(text, size=9.8, leading=12.8, gap=3, color=INK, indent=0):
+    def paragraph(text, size=9.8, leading=12, gap=3, color=INK, indent=0):
         nonlocal y
         style = ParagraphStyle('body', fontName='Helvetica', textColor=HexColor(color),
                                fontSize=size, leading=leading, splitLongWords=False)
@@ -47,12 +47,12 @@ def make_cv():
 
     def section(label, note=None):
         nonlocal y
-        y -= 13
+        y -= 7
         line(label, 12.5, ACCENT, 'Helvetica-Bold', note)
         c.setStrokeColor(HexColor('#d5cec2'))
         c.setLineWidth(.65)
         c.line(LEFT, y - 2, RIGHT, y - 2)
-        y -= 11
+        y -= 8
 
     def link(label, url):
         return f'<link color="{ACCENT}" href="{escape(url)}">{escape(label)}</link>'
@@ -67,7 +67,7 @@ def make_cv():
     for degree in me['education']:
         line(degree['school'], 10.5, INK, 'Helvetica-Bold', degree['dates'])
         paragraph(degree['degree'], gap=0)
-        paragraph(degree['note'], size=9.5, color=MUTED, gap=5)
+        paragraph(degree['note'], size=9.5, color=MUTED, gap=3)
 
     section('Research experience')
     line(me['role'] + '  /  University of Virginia, ' + me['location'], 10.5, INK, 'Helvetica-Bold', me['education'][0]['dates'])
@@ -75,7 +75,18 @@ def make_cv():
     for entry in me['experience']:
         c.setFillColor(HexColor(ACCENT))
         c.circle(LEFT + 3, y - 6, 1.5, fill=1, stroke=0)
-        paragraph(escape(entry['text']), gap=5, indent=12)
+        paragraph(escape(entry['text']), gap=3, indent=12)
+
+    section('Teaching')
+    teaching = me['teaching']
+    line(f"{teaching['role']}  /  {teaching['institution']}, {teaching['location']}",
+         10.5, INK, 'Helvetica-Bold', teaching['dates'])
+    terms_by_course = {}
+    for course in teaching['courses']:
+        terms_by_course.setdefault(course['name'], []).append(course['term'])
+    for course, terms in terms_by_course.items():
+        line(course, 9.7, INK, right=', '.join(terms))
+    paragraph(escape(teaching['summary']), size=9.5, color=MUTED)
 
     section('Technical skills')
     for label, items in me['skills'].items():
@@ -95,7 +106,7 @@ def make_cv():
         title = f'<link href="https://doi.org/{paper["doi"]}"><b>{escape(paper["title"])}</b></link>'
         paragraph(title, size=9.9, leading=12, gap=1.2)
         citation = ', '.join(names) + f' &nbsp;·&nbsp; {paper["short"]}, {paper["year"]}'
-        paragraph(citation, size=9.2, leading=11, gap=8, color=MUTED)
+        paragraph(citation, size=9.2, leading=11, gap=5, color=MUTED)
 
     if y < 20:
         raise ValueError(f'Text would overflow the page ({y:.1f} pt remaining).')

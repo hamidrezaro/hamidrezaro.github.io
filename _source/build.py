@@ -13,7 +13,8 @@ me = json.loads((SOURCE / 'profile.json').read_text(encoding='utf-8'))
 papers = json.loads((SOURCE / 'papers.json').read_text(encoding='utf-8'))
 by_key = {p['key']: p for p in papers}
 pages = []
-nav = {'About': '/', 'Research': '/research/', 'Publications': '/publications/', 'CV': '/cv/'}
+nav = {'About': '/', 'Research': '/research/', 'Publications': '/publications/',
+       'Awards': '/awards/', 'Service': '/service/', 'CV': '/cv/'}
 
 
 def paper_path(p):
@@ -52,7 +53,10 @@ def save(path, title, content, active='', description='', meta=''):
   <a class="skip" href="#main">Skip to content</a>
   <header class="wrap top">
     <a class="mark" href="/" aria-label="{me['name']} home">HR<span>.</span></a>
-    <nav aria-label="Main">{''.join(menu)}</nav>
+    <button type="button" id="menu" aria-controls="navigation" aria-expanded="false" hidden>
+      Menu {icon('chevron')}
+    </button>
+    <nav id="navigation" aria-label="Main">{''.join(menu)}</nav>
     <button type="button" id="theme" hidden role="switch" aria-checked="false" aria-label="Dark mode">
       {icon('moon')}{icon('sun')}
     </button>
@@ -106,7 +110,7 @@ def home():
     <section class="intro" aria-label="Biography">
       <div class="bio">
         <h1>Seyed Hamid&nbsp;Reza<br>Roodabeh<span>.</span></h1>
-        <p class="lead">I build software for surgical robots. I use video and motion data to detect errors in real time and help robots recover when the network fails.</p>
+        <p class="lead">I use machine learning and robotics engineering to make surgical robots smarter and safer. My goal is to help surgeons work more precisely and improve outcomes for patients.</p>
         <p>I’m a PhD researcher at the <a href="https://engineering.virginia.edu/">University of Virginia</a> in Electrical and Computer Engineering. I work with <a href="https://engineering.virginia.edu/faculty/homa-alemzadeh">Homa Alemzadeh</a> in the <a href="https://uva-dsa.github.io/">Dependable Systems and Analytics</a> group.</p>
         <p>I earned my BS in Electrical and Control Engineering at Amirkabir University of Technology, where I worked on robots for remote rehabilitation.</p>
         {socials()}
@@ -175,14 +179,14 @@ def paper_page(p):
 
 def research():
     themes = [
-        ('Keeping a robot on course when the network fails',
+        ('Telesurgery error identification and mitigation',
          'What should a surgical robot do when the next command never arrives? I built NetFI to reproduce network faults in a simulator and studied how they affect individual movements. My recovery controller predicts missing commands during brief interruptions. For longer outages, it uses the current surgical gesture to finish the subtask.',
          ['recovery', 'icra2026']),
-        ('Recognizing gestures and catching errors',
-         'A motion that makes sense during one step can be a mistake in the next. I combine video, robot motion and descriptions of each step to predict what comes next and detect errors as they happen.',
+        ('Activity and error understanding',
+         'I combine video, robot motion and descriptions of each step to predict what comes next and detect errors as they happen.',
          ['ral', 'icra2024']),
         ('Collecting data across surgical robots',
-         'Researchers often can’t access the motion data inside a surgical robot. We built MiDAS to synchronize surgical video, hand movements and pedal signals using external sensors. We tested it on the Raven-II and da Vinci Xi and released the resulting datasets.',
+         'Researchers often can’t access the motion data inside a surgical robot. We built MiDAS to collect synchronized surgical video, hand motion data and pedal signals using external sensors. We tested it on the Raven-II and da Vinci Xi and released the resulting datasets.',
          ['midas'])
     ]
     sections = []
@@ -196,6 +200,26 @@ def research():
     return '<div class="page-heading">' + heading('Research') + '</div>' + ''.join(sections)
 
 
+def awards():
+    entries = ''.join(f"""
+    <section class="cv-row">
+      <h2>{esc(item['term'])}</h2>
+      <div><h3>{esc(item['name'])}</h3><p>{esc(item['institution'])}</p></div>
+    </section>""" for item in me['awards'])
+    return '<div class="page-heading">' + heading('Awards') + '</div>' + entries
+
+
+def service():
+    venues = ''.join(f'<div><dt>{esc(item["short"])}</dt><dd>{esc(item["name"])}</dd></div>'
+                     for item in me['reviewing'])
+    return f"""
+    <div class="page-heading">{heading('Service')}</div>
+    <section class="cv-row">
+      <h2>Reviewer</h2>
+      <dl class="venues">{venues}</dl>
+    </section>"""
+
+
 def cv():
     education = ''.join(f"""
       <div class="degree">
@@ -203,6 +227,9 @@ def cv():
         <p>{edu['degree']}</p><p class="subtle">{edu['note']}</p>
       </div>""" for edu in me['education'])
     highlights = ''.join(f'<li><a href="{paper_path(by_key[item["paper"]])}">{item["title"]}</a> {item["text"]}</li>' for item in me['experience'])
+    teaching = me['teaching']
+    courses = ''.join(f'<li class="dated">{esc(c["name"])}<span>{esc(c["term"])}</span></li>'
+                      for c in teaching['courses'])
     skills = ''.join(f'<div><dt>{key}</dt><dd>{value}</dd></div>' for key, value in me['skills'].items())
     selected = ''.join(f"""<li>
       <h3><a href="{paper_path(p)}">{esc(p['title'])}</a></h3>
@@ -223,6 +250,15 @@ def cv():
         <ul class="highlights">{highlights}</ul>
       </div>
     </section>
+    <section class="cv-row" id="teaching">
+      <h2>Teaching</h2>
+      <div>
+        <div class="dated"><h3>{esc(teaching['role'])}</h3><span>{esc(teaching['dates'])}</span></div>
+        <p>{esc(teaching['institution'])} · {esc(teaching['location'])}</p>
+        <ul class="courses">{courses}</ul>
+        <p>{esc(teaching['summary'])}</p>
+      </div>
+    </section>
     <section class="cv-row"><h2>Technical skills</h2><dl>{skills}</dl></section>
     <section class="cv-row"><h2>Selected publications</h2><div>
       <ol class="cv-papers">{selected}</ol>
@@ -232,8 +268,8 @@ def cv():
 
 
 def main():
-    save('/', '', home(), 'About', 'PhD researcher at the University of Virginia building software for surgical robots, from real-time error detection to recovery from network failures.')
-    save('/research/', 'Research', research(), 'Research', 'Research on teleoperated surgery, real-time error detection and multimodal data collection.')
+    save('/', '', home(), 'About', 'I use machine learning and robotics engineering to make surgical robots smarter and safer, support surgeons and improve patient outcomes.')
+    save('/research/', 'Research', research(), 'Research', 'Research on telesurgery error identification and mitigation, activity and error understanding, and synchronized data collection.')
     save('/publications/', 'Publications', f"""
     <div class="page-heading">
       {heading('Publications')}
@@ -242,7 +278,9 @@ def main():
     {''.join(paper_row(p) for p in papers)}""", 'Publications', 'Papers, code, project pages and datasets for surgical robotics and multimodal machine learning.')
     for p in papers:
         paper_page(p)
-    save('/cv/', 'Curriculum vitae', cv(), 'CV', 'Education, research experience, technical skills and selected publications of ' + me['name'] + '.')
+    save('/awards/', 'Awards', awards(), 'Awards', 'Awards and fellowships of ' + me['name'] + '.')
+    save('/service/', 'Service', service(), 'Service', 'Peer review for IEEE Robotics and Automation Letters and ICRA.')
+    save('/cv/', 'Curriculum vitae', cv(), 'CV', 'Education, research, teaching, technical skills and selected publications of ' + me['name'] + '.')
     save('/404.html', 'Page not found', f'<div class="page-heading">{heading("Page not found")}</div><a class="text-link" href="/">{icon("left")} Return home</a>')
     for old, url in [('about/', '/'), ('about.html', '/'), ('resume/', '/cv/')]:
         path = ROOT / old
