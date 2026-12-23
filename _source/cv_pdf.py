@@ -1,4 +1,4 @@
-"""Write a single-page, text-based CV from the same records as the website.
+"""Write a text-based CV from the same records as the website.
 Requires ReportLab. No old PDF, annotations, or redaction overlays are used.
 """
 from html import escape
@@ -24,7 +24,18 @@ def make_cv():
     c = Canvas(buffer, pagesize=letter, invariant=1)
     c.setAuthor(me['name'])
     c.setTitle(me['name'] + ' | Curriculum vitae')
-    y = HEIGHT - 25
+    y = HEIGHT - 34
+
+    def finish_page():
+        nonlocal y
+        if y < 35:
+            raise ValueError(f'Page {c.getPageNumber()} would overflow ({y:.1f} pt remaining).')
+        c.setFillColor(HexColor(MUTED))
+        c.setFont('Helvetica', 9)
+        c.drawString(LEFT, 22, me['name'])
+        c.drawRightString(RIGHT, 22, str(c.getPageNumber()))
+        c.showPage()
+        y = HEIGHT - 26
 
     def line(text, size=10, color=INK, font='Helvetica', right=None):
         nonlocal y
@@ -36,7 +47,7 @@ def make_cv():
             c.drawRightString(RIGHT, y - size, right)
         y -= size + 3
 
-    def paragraph(text, size=9.8, leading=12, gap=3, color=INK, indent=0):
+    def paragraph(text, size=11, leading=15, gap=5, color=INK, indent=0):
         nonlocal y
         style = ParagraphStyle('body', fontName='Helvetica', textColor=HexColor(color),
                                fontSize=size, leading=leading, splitLongWords=False)
@@ -47,12 +58,12 @@ def make_cv():
 
     def section(label, note=None):
         nonlocal y
-        y -= 7
-        line(label, 12.5, ACCENT, 'Helvetica-Bold', note)
+        y -= 16
+        line(label, 13.5, ACCENT, 'Helvetica-Bold', note)
         c.setStrokeColor(HexColor('#d5cec2'))
         c.setLineWidth(.65)
         c.line(LEFT, y - 2, RIGHT, y - 2)
-        y -= 8
+        y -= 13
 
     def link(label, url):
         return f'<link color="{ACCENT}" href="{escape(url)}">{escape(label)}</link>'
@@ -65,32 +76,38 @@ def make_cv():
 
     section('Education')
     for degree in me['education']:
-        line(degree['school'], 10.5, INK, 'Helvetica-Bold', degree['dates'])
+        line(degree['school'], 11.5, INK, 'Helvetica-Bold', degree['dates'])
         paragraph(degree['degree'], gap=0)
-        paragraph(degree['note'], size=9.5, color=MUTED, gap=3)
+        if degree.get('note'):
+            paragraph(degree['note'], size=10, color=MUTED, gap=0)
+        y -= 7
 
     section('Research experience')
-    line(me['role'] + '  /  University of Virginia, ' + me['location'], 10.5, INK, 'Helvetica-Bold', me['education'][0]['dates'])
-    y -= 2
+    line(me['role'] + '  /  University of Virginia, ' + me['location'], 11, INK, 'Helvetica-Bold', me['education'][0]['dates'])
+    y -= 4
     for entry in me['experience']:
         c.setFillColor(HexColor(ACCENT))
         c.circle(LEFT + 3, y - 6, 1.5, fill=1, stroke=0)
-        paragraph(escape(entry['text']), gap=3, indent=12)
+        paragraph(escape(entry['text']), gap=8, indent=12)
 
     section('Teaching')
     teaching = me['teaching']
     line(f"{teaching['role']}  /  {teaching['institution']}, {teaching['location']}",
-         10.5, INK, 'Helvetica-Bold', teaching['dates'])
+         11, INK, 'Helvetica-Bold', teaching['dates'])
+    y -= 4
     terms_by_course = {}
     for course in teaching['courses']:
         terms_by_course.setdefault(course['name'], []).append(course['term'])
     for course, terms in terms_by_course.items():
-        line(course, 9.7, INK, right=', '.join(terms))
-    paragraph(escape(teaching['summary']), size=9.5, color=MUTED)
+        line(course, 10.5, INK, right=', '.join(terms))
+        y -= 2
+    y -= 3
+    paragraph(escape(teaching['summary']), size=10, color=MUTED)
+    finish_page()
 
     section('Technical skills')
     for label, items in me['skills'].items():
-        paragraph('<b>' + label + '</b> &nbsp; ' + escape(items), size=9.7, leading=12.1, gap=3)
+        paragraph('<b>' + label + '</b> &nbsp; ' + escape(items), size=10.2)
 
     section('Selected publications', '* Equal contribution')
     for paper in papers:
@@ -104,13 +121,16 @@ def make_cv():
                 abbreviated = f'<b>{abbreviated}</b>'
             names.append(abbreviated + ('*' if idx < paper.get('equal', 0) else ''))
         title = f'<link href="https://doi.org/{paper["doi"]}"><b>{escape(paper["title"])}</b></link>'
-        paragraph(title, size=9.9, leading=12, gap=1.2)
+        paragraph(title, size=10.2, leading=13, gap=1.5)
         citation = ', '.join(names) + f' &nbsp;·&nbsp; {paper["short"]}, {paper["year"]}'
-        paragraph(citation, size=9.2, leading=11, gap=5, color=MUTED)
+        paragraph(citation, size=9.5, leading=12, gap=10, color=MUTED)
 
-    if y < 20:
-        raise ValueError(f'Text would overflow the page ({y:.1f} pt remaining).')
-    c.showPage()
+    section('Work experience')
+    for job in me['work']:
+        line(f"{job['role']}  /  {job['organization']}", 11, INK, 'Helvetica-Bold', job['dates'])
+        paragraph(escape(job['summary']), size=10.5, gap=12)
+
+    finish_page()
     c.save()
     (ROOT / 'files' / 'cv.pdf').write_bytes(buffer.getvalue())
 

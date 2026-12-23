@@ -13,7 +13,7 @@ Run `python -m http.server 8000 --bind 127.0.0.1` from the repository root and o
 - Edit `_source/build.py` for the biography, selected papers, and page structure. This script generates all HTML, citation metadata, aliases, and the sitemap using Python 3.9 or later.
 - Edit `assets/site.css` and `assets/theme.js` directly for styling and theme behavior. DM Sans is bundled under the [SIL Open Font License](assets/fonts/OFL.txt).
 
-Run the HTML build after changing the source. To refresh the one-page CV as well, install ReportLab and run the PDF script.
+Run the HTML build after changing the source. To refresh the downloadable CV as well, install ReportLab and run the PDF script.
 
 ```sh
 python _source/build.py

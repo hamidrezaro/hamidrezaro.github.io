@@ -17,6 +17,11 @@
       "note": "Robotic telesurgery, medical AI, machine learning and computer vision. Advised by Homa Alemzadeh."
     },
     {
+      "school": "University of Virginia",
+      "degree": "Master of Engineering in Computer Engineering",
+      "dates": "December 2026"
+    },
+    {
       "school": "Amirkabir University of Technology",
       "degree": "BS in Electrical and Control Engineering",
       "dates": "2021",
@@ -49,6 +54,44 @@
       "paper": "icra2024",
       "title": "Gesture prediction",
       "text": "Co-developed a multimodal transformer that predicted surgical gestures with 89.5% accuracy on JIGSAWS, processing one second of video and motion data in 1.1–1.3 ms."
+    }
+  ],
+  "work": [
+    {
+      "role": "Data Scientist",
+      "organization": "Sotoon",
+      "dates": "Jan 2021 – Aug 2022",
+      "summary": "Analyzed customer inquiries and behavior to identify patterns in support requests."
+    },
+    {
+      "role": "Data Scientist",
+      "organization": "Cafe Bazaar",
+      "dates": "Feb 2020 – Jan 2021",
+      "summary": "Built tools to answer support tickets automatically, detect spam and summarize product and service listings."
+    },
+    {
+      "role": "Machine Learning Engineer Intern",
+      "organization": "Rahnema College",
+      "dates": "Dec 2018 – Feb 2019",
+      "summary": "Developed image classification and recommendation algorithms for mobile apps."
+    },
+    {
+      "role": "Research Software Engineer",
+      "organization": "Parsian Robotics Center",
+      "dates": "Mar 2017 – Dec 2018",
+      "summary": "Developed software for autonomous soccer robots in the RoboCup Small Size League."
+    },
+    {
+      "role": "Guide",
+      "organization": "International Olympiad in Informatics (IOI)",
+      "dates": "Jul 2017 – Aug 2017",
+      "summary": "Helped Croatia’s national team coordinate with organizers and keep track of events and deadlines."
+    },
+    {
+      "role": "Writer and Editor",
+      "organization": "Zoomit",
+      "dates": "Mar 2013 – May 2015",
+      "summary": "Covered technology news and reviewed phones, computers and tablets."
     }
   ],
   "teaching": {

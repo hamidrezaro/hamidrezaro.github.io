@@ -221,11 +221,18 @@ def service():
 
 
 def cv():
-    education = ''.join(f"""
-      <div class="degree">
-        <div class="dated"><h3>{edu['school']}</h3><span>{edu['dates']}</span></div>
-        <p>{edu['degree']}</p><p class="subtle">{edu['note']}</p>
-      </div>""" for edu in me['education'])
+    def entry(kind, title, subtitle, dates, summary=None):
+        detail = f'<p class="subtle">{esc(summary)}</p>' if summary else ''
+        return f"""
+      <div class="{kind}">
+        <div class="dated"><h3>{esc(title)}</h3><span>{esc(dates)}</span></div>
+        <p>{esc(subtitle)}</p>{detail}
+      </div>"""
+
+    education = ''.join(entry('degree', edu['school'], edu['degree'], edu['dates'], edu.get('note'))
+                        for edu in me['education'])
+    work = ''.join(entry('job', job['role'], job['organization'], job['dates'], job['summary'])
+                   for job in me['work'])
     highlights = ''.join(f'<li><a href="{paper_path(by_key[item["paper"]])}">{item["title"]}</a> {item["text"]}</li>' for item in me['experience'])
     teaching = me['teaching']
     courses = ''.join(f'<li class="dated">{esc(c["name"])}<span>{esc(c["term"])}</span></li>'
@@ -264,6 +271,7 @@ def cv():
       <ol class="cv-papers">{selected}</ol>
       <small>* Equal contribution</small>
     </div></section>
+    <section class="cv-row" id="work-experience"><h2>Work experience</h2><div>{work}</div></section>
     {socials()}"""
 
 
@@ -280,7 +288,7 @@ def main():
         paper_page(p)
     save('/awards/', 'Awards', awards(), 'Awards', 'Awards and fellowships of ' + me['name'] + '.')
     save('/service/', 'Service', service(), 'Service', 'Reviewer for IEEE Robotics and Automation Letters, ICRA, and the Journal of Machine Learning for Modeling and Computing.')
-    save('/cv/', 'Curriculum vitae', cv(), 'CV', 'Education, research, teaching, technical skills and selected publications of ' + me['name'] + '.')
+    save('/cv/', 'Curriculum vitae', cv(), 'CV', 'Education, research, teaching, technical skills, selected publications and work experience of ' + me['name'] + '.')
     save('/404.html', 'Page not found', f'<div class="page-heading">{heading("Page not found")}</div><a class="text-link" href="/">{icon("left")} Return home</a>')
     for old, url in [('about/', '/'), ('about.html', '/'), ('resume/', '/cv/')]:
         path = ROOT / old
